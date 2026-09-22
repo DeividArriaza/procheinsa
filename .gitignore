@@ -1,0 +1,8 @@
+.env
+__pycache__/
+procheinsa-sitio.zip
+public/api/config.php
+
+# fotos originales de cámara: pesadas, no van al sitio ni al repositorio
+fotos-originales/*
+!fotos-originales/LEEME.md

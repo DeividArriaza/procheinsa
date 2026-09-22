@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Administración del blog | Procheinsa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css?v=20260921-fondos">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Procheinsa inicio">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="hexg" x1="8" y1="8" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#18BAF2"/><stop offset="1" stop-color="#00A3DC"/></linearGradient></defs>
+        <path d="M24 5 40.5 14.5v19L24 43 7.5 33.5v-19Z" fill="url(#hexg)" stroke="url(#hexg)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M17.5 17 30.5 31" stroke="#DFF7FF" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="17.5" cy="17" r="6.4" fill="#DFF7FF" opacity=".45"/>
+        <circle cx="30.5" cy="31" r="6.4" fill="#DFF7FF" opacity=".45"/>
+        <circle cx="17.5" cy="17" r="4.4" fill="#F4FDFF"/>
+        <circle cx="30.5" cy="31" r="4.4" fill="#F4FDFF"/>
+      </svg>
+      Procheinsa
+    </a>
+    <div class="nav-cta">
+      <button class="btn btn-outline" id="btnLogout" hidden>Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<section class="banner">
+  <div class="wrap">
+    <h1>Administración del blog</h1>
+    <div class="crumbs"><a href="/">Inicio</a><span>/</span>Panel</div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section class="section" id="loginBox" hidden>
+  <div class="wrap" style="max-width:480px">
+    <div class="cform">
+      <h2 style="font-size:22px;margin-bottom:20px">Iniciar sesión</h2>
+      <form id="loginForm">
+        <div class="fg">
+          <label for="lu">Usuario</label>
+          <input id="lu" name="usuario" type="text" autocomplete="username" required>
+        </div>
+        <div class="fg">
+          <label for="lp">Contraseña</label>
+          <div class="pwd-wrap">
+            <input id="lp" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="pwd-eye" id="togglePwd" aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path class="eye-top" d="M2 12s3.5-7 10-7 10 7 10 7"/>
+                <path class="eye-bottom" d="M2 12s3.5 7 10 7 10-7 10-7"/>
+                <circle class="eye-pupil" cx="12" cy="12" r="3"/>
+                <path class="eye-lashes" d="M5 14.5 3.5 17M12 16.5v3M19 14.5l1.5 2.5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+        <div class="formnote" id="loginNote"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL -->
+<section class="section" id="panelBox" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Nueva entrada</span>
+      <h2>Publicar en el blog</h2>
+    </div>
+    <div class="cform" style="max-width:760px">
+      <form id="postForm">
+        <div class="frow">
+          <div class="fg">
+            <label for="pt">Título *</label>
+            <input id="pt" name="titulo" type="text" maxlength="160" required>
+          </div>
+          <div class="fg">
+            <label for="pc">Categoría</label>
+            <input id="pc" name="categoria" type="text" maxlength="40" placeholder="Tips técnicos, Equipos…">
+          </div>
+        </div>
+        <div class="fg">
+          <label for="pr">Resumen (aparece en la lista del blog)</label>
+          <input id="pr" name="resumen" type="text" maxlength="300">
+        </div>
+        <div class="fg">
+          <label for="pcon">Contenido (párrafos separados por línea en blanco)</label>
+          <textarea id="pcon" name="contenido" maxlength="20000"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Publicar entrada</button>
+        <div class="formnote" id="postNote"></div>
+      </form>
+    </div>
+
+    <div class="sec-head" style="margin-top:60px">
+      <span class="eyebrow">Gestión</span>
+      <h2>Entradas publicadas</h2>
+    </div>
+    <div class="posts" id="adminList"></div>
+    <p class="empty" id="adminEmpty" hidden>Aún no hay publicaciones.</p>
+
+
+    <div class="sec-head" style="margin-top:60px">
+      <span class="eyebrow">WhatsApp</span>
+      <h2>Reparto entre asesoras</h2>
+      <p>Cada visitante nuevo se asigna alternadamente a una asesora y su navegador la recuerda: siempre chateará con la misma.</p>
+    </div>
+    <div class="statstrip" id="waStats"></div>
+  </div>
+</section>
+
+<script src="admin.js"></script>
+</body>
+</html>

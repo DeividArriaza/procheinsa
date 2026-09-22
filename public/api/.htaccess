@@ -1,0 +1,9 @@
+# API del blog: todas las rutas pasan por index.php
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+# nunca servir la configuración directamente
+<Files "config.php">
+  Require all denied
+</Files>
