@@ -19,9 +19,10 @@ procheinsa/
 ├── README.md                  ← entrada técnica para mantenimiento del repositorio
 ├── CHANGELOG.md               ← historial de entregas relevantes
 ├── public/                   ← EL SITIO. Todo esto va a public_html/ en el hosting
-│   ├── index.html              Inicio
-│   ├── nosotros.html           Misión, visión, objetivo, política de calidad, valores
-│   ├── servicios.html          6 servicios + secciones de Productos y Equipos
+│   ├── index.html              Inicio: escaparate de Productos y Equipos (con foto)
+│   ├── nosotros.html           Historia, misión, visión, objetivo, política de calidad,
+│   │                           valores y carrusel de equipos de trabajo
+│   ├── servicios.html          Los 6 servicios a detalle (el catálogo vive en el Inicio)
 │   ├── sectores.html           8 sectores atendidos
 │   ├── blog.html               Listado de entradas (se llena por JS desde la API)
 │   ├── post.html               Vista de una entrada individual
@@ -111,7 +112,7 @@ optimizados desde `public/img/productos/`.
 
 Fotos integradas:
 
-| Foto | Cantidad | Tarjeta destino en `servicios.html#equipos` |
+| Foto | Cantidad | Tarjeta destino en `index.html#equipos` |
 |---|---|---|
 | Iwaki | 1 | «Dosificadores de cloro líquido — Iwaki» |
 | AcQuatron | 1 | «Dosificador AcQuatron» |
@@ -128,10 +129,10 @@ Fotografías editoriales y de catálogo integradas:
 |---|---|
 | `hombre_trabajando.png` | Fondo principal de `index.html` y encabezado de `nosotros.html` |
 | `camiones_llegando.png` | Fotografía institucional en `nosotros.html` y encabezado del Blog |
-| `fondo_bombas_sistemas_docificacion.png` | Imagen de equipos en la introducción de `index.html` y encabezado de Servicios |
+| `fondo_bombas_sistemas_docificacion.png` | Encabezado de Servicios |
 | Fondos de municipalidades, colonias y agroindustria | Recortes fotográficos de las tres tarjetas destacadas y composición del encabezado de `sectores.html` |
 | `productos_infectados.png` / `productos_desinfectados.png` | Comparación de agroindustria en `sectores.html` |
-| Fotos de hipocloritos, tricloro, sulfatos, kit y piscinas | Tarjetas de productos en `servicios.html#productos` |
+| Fotos de hipocloritos, tricloro, sulfatos, kit y piscinas | Tarjetas de productos en `index.html#productos` |
 
 #### Dónde van los archivos
 
@@ -350,6 +351,17 @@ las 6 páginas**. Un cambio en el pie es un cambio en seis archivos — conviene
 hacerlo con un script de reemplazo sobre el bloque exacto, no a mano página por
 página. La única diferencia entre encabezados es la clase `active` del enlace de
 la página actual.
+
+**Dónde vive cada cosa (reestructuración de septiembre de 2026).** El catálogo
+—`#productos` y `#equipos`, con sus fotos— vive en el **Inicio**, no en
+Servicios: quien llega buscando «hipoclorito de calcio Guatemala» ve la
+mercadería sin dar un clic más. `servicios.html` quedó como **página de
+detalle** con los 6 servicios desarrollados, y conserva su URL y su
+posicionamiento. El material corporativo —«quiénes somos» y el carrusel de
+equipos de trabajo— se movió a `nosotros.html`. Por eso el pie enlaza
+`/#productos` y `/#equipos` (al Inicio) pero `servicios#cloracion`,
+`#mantenimiento`, `#analisis` y `#asesoria` (a Servicios). Al mover una sección
+entre páginas, revisar esos seis enlaces en los cinco pies.
 
 **URLs limpias.** El `.htaccess` sirve `/servicios` desde `servicios.html` y
 redirige `/servicios.html` a `/servicios` con 301. **Los enlaces internos se

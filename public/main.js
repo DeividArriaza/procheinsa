@@ -127,7 +127,7 @@
       });
   }
 
-  /* ---- carrusel de equipos (solo en index.html) ---- */
+  /* ---- carrusel de equipos de trabajo (vive en nosotros.html) ---- */
   var track = document.getElementById("carTrack");
   if (track) {
     var prev = document.getElementById("carPrev");
